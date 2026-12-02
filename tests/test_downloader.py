@@ -85,6 +85,7 @@ def test_download_audio_sets_quality_in_ydl_opts(monkeypatch, tmp_path):
 
     assert instances, "YoutubeDL was not instantiated"
     opts = instances[0].opts
+    assert opts["noplaylist"] is True
     assert opts["postprocessors"][0]["preferredquality"] == "192"
 
     # medium quality
@@ -119,6 +120,7 @@ def test_download_audio_best_avoids_postprocessor(monkeypatch, tmp_path):
 
     assert instances, "YoutubeDL was not instantiated"
     opts = instances[0].opts
+    assert opts["noplaylist"] is True
     assert "postprocessors" not in opts
     assert p.suffix == ".m4a"
 
@@ -127,7 +129,7 @@ def test_main_defaults_to_high(monkeypatch, tmp_path, capsys):
 
     called = {}
 
-    def fake_download_audio_mp3(url, output_dir, filename, quality='medium'):
+    def fake_download_audio_mp3(url, output_dir, filename, quality='medium', best=False):
         called['args'] = (url, output_dir, filename, quality)
         p = tmp_path / "audio.mp3"
         p.write_text('dummy')

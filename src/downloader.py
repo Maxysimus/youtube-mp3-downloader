@@ -39,6 +39,7 @@ def download_audio_mp3(
         ydl_opts = {
             "format": "bestaudio/best",
             "outtmpl": outtmpl,
+            "noplaylist": True,
             "quiet": False,
         }
     else:
@@ -48,6 +49,7 @@ def download_audio_mp3(
             # Keep best audio from source
             "format": "bestaudio/best",
             "outtmpl": outtmpl,
+            "noplaylist": True,
             "postprocessors": [
                 {
                     "key": "FFmpegExtractAudio",

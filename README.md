@@ -31,6 +31,23 @@ Descarga rápida desde la línea de comandos:
 python -m src.downloader "https://www.youtube.com/xyz"
 ```
 
+Si el enlace también incluye una lista (`list=`), se procesa solo el video
+indicado, no la lista completa.
+
+### Interfaz web
+
+En Windows, puedes iniciar la aplicación con doble clic en [`iniciar_app.bat`](./iniciar_app.bat). El script crea el entorno virtual si hace falta, instala Gradio y yt-dlp si no están disponibles y abre la interfaz en el navegador. La primera instalación requiere conexión a Internet.
+
+Inicia la interfaz gráfica local con:
+
+```bash
+python -m src.app
+```
+
+Se abrirá en el navegador. Desde allí puedes pegar el enlace, elegir entre
+128 y 192 kbps, indicar un nombre y una carpeta de destino, o conservar el
+formato original del audio. La conversión a MP3 requiere `ffmpeg`.
+
 Opciones principales:
 
 - **Posicional** `url`: URL del video de YouTube.
